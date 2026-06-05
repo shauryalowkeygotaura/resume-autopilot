@@ -28,7 +28,10 @@ export function buildGroundTruth(profile: MasterProfile): { blob: string; number
 const NUMBER_RE = /\d+(?:\.\d+)?%?/g;
 // Two+ consecutive capitalized words mid-text, or one capitalized word that
 // is not sentence-initial: likely a named entity (company, product, place).
-const ENTITY_RE = /(?<!^)(?<![.!?]\s)\b[A-Z][a-zA-Z0-9.-]+(?:\s+[A-Z][a-zA-Z0-9.-]+)*/g;
+// Dots are allowed only between alphanumerics (Node.js), never word-final,
+// so a match cannot leak across a sentence boundary ("Zomato. Built").
+const ENTITY_RE =
+  /(?<!^)(?<![.!?]\s)\b[A-Z][a-zA-Z0-9-]*(?:\.[a-zA-Z0-9-]+)*(?:\s+[A-Z][a-zA-Z0-9-]*(?:\.[a-zA-Z0-9-]+)*)*/g;
 
 // Years near the present are usually date framing, not fabricated metrics.
 function isPlausibleYear(token: string): boolean {

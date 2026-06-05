@@ -29,6 +29,22 @@ describe("fabricationCheck", () => {
     expect(warnings.filter((w) => w.pattern.includes("Zomato"))).toEqual([]);
   });
 
+  it("does not leak entity matches across sentence boundaries", () => {
+    // Regression: live run flagged "Zomato. Built" because the entity regex
+    // let a word-final dot bridge two sentences.
+    const r = cleanTailoredFixture();
+    r.summary = "Seeking an ML intern role at Zomato. Built two voice agents for dental clinics.";
+    const warnings = fabricationCheck(r, profileFixture);
+    expect(warnings).toEqual([]);
+  });
+
+  it("still matches dotted product names as one entity", () => {
+    const r = cleanTailoredFixture();
+    r.projects[0].bullets[0].text = "Built two voice agents and a dashboard in Vue.js";
+    const warnings = fabricationCheck(r, profileFixture);
+    expect(warnings.some((w) => w.pattern.includes("Vue.js"))).toBe(true);
+  });
+
   it("does not flag grounded numbers", () => {
     const r = cleanTailoredFixture();
     r.projects[1].bullets[1].text = "Auto-rollback fires at 10% regression";
