@@ -1,0 +1,105 @@
+{
+  "contact": {
+    "name": "",
+    "email": "",
+    "phone": "",
+    "location": ""
+  },
+  "summary": "High school student in Delhi who ships production AI systems: two voice receptionist agents live for dental clinics, a portfolio site that rewrites its own copy from analytics, and autonomous content pipelines, all running on free-tier infrastructure.",
+  "education": [
+    {
+      "school": "EDIT IN APP: your school name",
+      "credential": "High school student",
+      "year": "",
+      "highlights": []
+    }
+  ],
+  "projects": [
+    {
+      "name": "Dental Receptionist Agents",
+      "role": "Builder and operator",
+      "stack": ["VAPI", "Twilio", "Groq Llama 3.3", "Deepgram", "ElevenLabs", "FastAPI", "Doppler"],
+      "bullets": [
+        "Built and deployed two AI voice receptionist agents now live for dental clinics in Jaipur, handling real inbound patient calls",
+        "Designed the call state machine with explicit failure states and escalation paths so a bad call degrades to a human handoff instead of a lost patient",
+        "Wired per-clinic config so a new clinic deploys by filling one config file, with secrets managed in Doppler"
+      ],
+      "metrics": { "agents_live": 2, "live_since": "May 2026" },
+      "link": ""
+    },
+    {
+      "name": "Self-learning Portfolio",
+      "role": "Solo developer",
+      "stack": ["Next.js 16", "React", "PostHog", "Gemini Flash", "Upstash Redis", "Octokit", "Vercel Cron"],
+      "bullets": [
+        "Built a portfolio site that reads its own PostHog analytics on a daily cron, has an LLM propose copy changes, commits them via the GitHub API, and redeploys itself",
+        "Added auto-rollback that restores the last good version when a change regresses engagement by more than 10 percent",
+        "Runs a 50/50 A/B test on the hero headline through PostHog feature flags"
+      ],
+      "metrics": { "rollback_threshold": "10%", "ab_split": "50/50", "env_vars": 15 },
+      "link": ""
+    },
+    {
+      "name": "Football Shorts Autopilot",
+      "role": "Solo developer",
+      "stack": ["Python", "Groq", "edge-tts", "FFmpeg", "yt-dlp", "YouTube Data API", "GitHub Actions"],
+      "bullets": [
+        "Built an autonomous YouTube factory that turns a topic into one 16:9 documentary plus 3 vertical shorts per cycle: script, voiceover, Creative Commons imagery, captions, thumbnail, and metadata with no human in the loop",
+        "Topic picker harvests trending football ideas with yt-dlp and scores them deterministically, committing used topics back to the repo so the daily GitHub Actions cron never repeats one",
+        "Debugged a silent failure where every scene rendered a blank gradient; root cause was image search terms that never matched Wikimedia plus a blocked user agent, fixed with a proper-noun fallback chain and backoff retry"
+      ],
+      "metrics": { "shorts_per_cycle": 3, "cost": "free tier only" },
+      "link": ""
+    },
+    {
+      "name": "Command Center Dashboard",
+      "role": "Solo developer",
+      "stack": ["Next.js 16", "React 19", "Tailwind v4", "GitHub Pages", "GitHub Actions"],
+      "bullets": [
+        "Built a daily operations dashboard as a static Next.js export on GitHub Pages: brand content lane, lead pipeline, and a 50-per-day call list",
+        "All state lives in localStorage with seeded defaults, so the site runs free with no backend",
+        "Deploys on every push through a GitHub Actions Pages workflow"
+      ],
+      "metrics": { "call_list_per_day": 50 },
+      "link": ""
+    },
+    {
+      "name": "Client Acquisition Pipeline + Social Agent",
+      "role": "Solo developer",
+      "stack": ["Python", "Groq", "Apollo", "SMTP", "Telegram API", "Discord API"],
+      "bullets": [
+        "Built an outreach pipeline that pulls leads from Apollo and sends cold email through a cascade of providers with fallback",
+        "Wrote a post, reply, and lead-qualifying social agent with a uniform connector interface for console, Telegram, and Discord, covered by 13 tests",
+        "Agent runs in draft mode by default so nothing posts without review"
+      ],
+      "metrics": { "tests": 13 },
+      "link": ""
+    },
+    {
+      "name": "Philosopher Reel Factory",
+      "role": "Solo developer",
+      "stack": ["Python", "FFmpeg", "ElevenLabs", "GitHub Actions"],
+      "bullets": [
+        "Built an Instagram Reel pipeline that renders kinetic-typography philosophy quotes to a fixed 5-beat format on a GitHub Actions cron",
+        "Text-to-speech, captioning, and rendering all run on free tiers"
+      ],
+      "metrics": {},
+      "link": ""
+    }
+  ],
+  "skills": {
+    "languages": ["Python", "TypeScript", "JavaScript", "SQL"],
+    "frameworks": ["Next.js", "React", "FastAPI", "Tailwind CSS", "Node.js"],
+    "tools": ["Git", "GitHub Actions", "Vercel", "Doppler", "FFmpeg", "VAPI", "Twilio", "PostHog", "Groq API", "yt-dlp", "Upstash Redis"],
+    "other": ["Voice AI agents", "Prompt design and prompt caching", "Web scraping", "CI/CD and cron automation", "ATS-safe technical writing"]
+  },
+  "achievements": [
+    "Two AI voice agents in production for real dental clinics while in high school",
+    "Runs a portfolio of autonomous pipelines (content, outreach, video) that operate on daily crons without supervision"
+  ],
+  "links": {
+    "github": "github.com/shauryalowkeygotaura",
+    "portfolio": "revengine-studio.vercel.app",
+    "linkedin": ""
+  }
+}

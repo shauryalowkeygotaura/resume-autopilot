@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { buildReviseMessages, buildTailorMessages } from "../lib/tailor";
+import { BANNED_WORDS } from "../lib/humanizeCheck";
+import { cleanTailoredFixture, profileFixture } from "./fixtures";
+
+describe("tailor prompt construction", () => {
+  it("puts the static rules block first and the role last (Groq cache prefix)", () => {
+    const messages = buildTailorMessages(profileFixture, "ML intern at Zomato");
+    expect(messages[0].role).toBe("system");
+    expect(messages[0].content).toContain("TRUTHFULNESS");
+    expect(messages[0].content).toContain("HUMAN TONE");
+    // Role only appears in the last message, after the profile.
+    expect(messages[0].content).not.toContain("Zomato");
+    const user = messages[messages.length - 1].content;
+    expect(user.indexOf("MASTER PROFILE")).toBeLessThan(user.indexOf("TARGET ROLE"));
+    expect(user).toContain("ML intern at Zomato");
+  });
+
+  it("embeds the banned-word list so prompt and lint cannot drift", () => {
+    const messages = buildTailorMessages(profileFixture, "x");
+    for (const word of ["spearheaded", "leveraging", "passionate", "testament"]) {
+      expect(BANNED_WORDS).toContain(word);
+      expect(messages[0].content).toContain(word);
+    }
+  });
+
+  it("never sends contact details to the LLM", () => {
+    const messages = buildTailorMessages(profileFixture, "x");
+    const all = messages.map((m) => m.content).join("\n");
+    expect(all).not.toContain(profileFixture.contact.email);
+    expect(all).not.toContain(profileFixture.contact.phone);
+  });
+
+  it("revise prompt lists every flagged pattern and keeps the rules block", () => {
+    const warnings = [
+      { location: "summary", pattern: 'banned word "passionate"', snippet: "passionate builder" },
+    ];
+    const messages = buildReviseMessages(cleanTailoredFixture(), warnings);
+    expect(messages[0].content).toContain("HUMAN TONE");
+    expect(messages[1].content).toContain('banned word "passionate"');
+    expect(messages[1].content).toContain("Rewrite ONLY the flagged lines");
+  });
+});

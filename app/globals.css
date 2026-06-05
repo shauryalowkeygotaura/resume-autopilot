@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #faf7f2;
+  --ink: #1c1917;
+  --accent: #6d1a2d; /* burgundy, house theme */
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---- one-page print enforcement (US Letter) ---------------------------- */
+/* The resume sheet is sized to the printable area of Letter with 0.5in
+   margins: 7.5in x 10in. On screen it renders at exactly that size so the
+   height ResumeView measures is the height the printer sees. */
+
+.resume-sheet {
+  width: 7.5in;
+  background: white;
+  color: #111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.5pt;
+  line-height: 1.32;
+}
+
+@page {
+  size: letter;
+  margin: 0.5in;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .resume-sheet,
+  .resume-sheet * {
+    visibility: visible;
+  }
+  .resume-sheet {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    box-shadow: none !important;
+  }
+  .resume-sheet a {
+    color: #111;
+    text-decoration: none;
+  }
+}
