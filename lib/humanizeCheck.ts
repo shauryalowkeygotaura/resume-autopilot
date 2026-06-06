@@ -25,6 +25,16 @@ export const BANNED_WORDS = [
   "transformative", "testament", "tapestry",
   "elevate", "elevated", "elevating",
   "empower", "empowered", "empowering",
+  // Merged from the stop-slop skill (hardikpandya/stop-slop), resume-register
+  // subset: business jargon + emphasis-crutch adverbs that survive into AI
+  // resume prose. "just"/"actually" stay allowed: too common in legitimate
+  // technical wording for an auto-revise trigger.
+  "navigate", "navigated", "navigating",
+  "game-changer", "game-changing",
+  "landscape",
+  "really", "literally", "genuinely", "honestly", "truly", "deeply",
+  "fundamentally", "inherently", "crucially", "importantly", "interestingly",
+  "simply",
 ];
 
 // Participial tack-on endings: ", demonstrating the value of..." appended to
@@ -44,6 +54,16 @@ const FILLER_PHRASES = [
   "proven track record",
   "at this point in time",
   "due to the fact that",
+  // Merged from the stop-slop skill: multi-word fillers an LLM reaches for in
+  // summaries ("At its core, I am a builder who...").
+  "at its core",
+  "it's worth noting",
+  "when it comes to",
+  "at the end of the day",
+  "in a world where",
+  "the reality is",
+  "deep dive",
+  "moving forward",
 ];
 
 const TACKON_RE = new RegExp(`,\\s+(?:${TACKON_WORDS.join("|")})\\b[^.]*$`, "i");
