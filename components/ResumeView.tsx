@@ -1,7 +1,9 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import type { Contact, TailoredResume } from "@/lib/types";
+import verifiedClaimsJson from "@/data/verified-claims.json";
+import { attachReceipts, buildAppendix } from "@/lib/receipts";
+import type { Contact, MasterProfile, TailoredResume, VerifiedClaims } from "@/lib/types";
 import { maxTrimLevel, trimToLevel } from "@/lib/trim";
 
 // One-page ATS-safe layout: single column, no tables, no graphics, standard
@@ -9,13 +11,33 @@ import { maxTrimLevel, trimToLevel } from "@/lib/trim";
 // the body. Owns page-fit trimming: measures rendered height and raises the
 // trim level until the sheet fits one printed page (10in content height at
 // 0.5in margins on Letter).
+//
+// Receipts Mode: bullets and achievements backed by a public artifact get a
+// superscript footnote pointing at a print-visible Evidence appendix. The
+// appendix lives inside .resume-sheet, so its height is part of the same
+// page-fit measurement, and receipts are recomputed from the TRIMMED resume
+// so footnote indices always match what is actually on the page.
 
 const PAGE_HEIGHT_IN = 10;
+
+// Baked at build time by scripts/verify-claims.mjs (public GitHub REST API).
+const verifiedClaims = verifiedClaimsJson as VerifiedClaims;
+
+// PR receipts get a "verified <date>" stamp; other receipts (live demos,
+// repos) are checkable by clicking, so they print without one.
+function verificationStamp(url: string): string {
+  const claim = verifiedClaims.claims[url];
+  if (!claim) return "";
+  const date = claim.checkedAt.slice(0, 10);
+  if (claim.merged) return `; merged, verified ${date}`;
+  if (claim.state === "open") return `; open PR, verified ${date}`;
+  return `; ${claim.state} unmerged, verified ${date}`;
+}
 
 interface Props {
   resume: TailoredResume;
   contact: Contact;
-  links: { github: string; portfolio: string; linkedin: string };
+  profile: MasterProfile;
 }
 
 function SectionHeader({ children }: { children: React.ReactNode }) {
@@ -26,7 +48,13 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function ResumeView({ resume, contact, links }: Props) {
+// Superscript footnote markers pointing into the Evidence appendix.
+function Footnotes({ markers }: { markers?: number[] }) {
+  if (!markers || markers.length === 0) return null;
+  return <sup className="evidence-marker">{markers.join(",")}</sup>;
+}
+
+export default function ResumeView({ resume, contact, profile }: Props) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const [trimLevel, setTrimLevel] = useState(0);
 
@@ -49,7 +77,12 @@ export default function ResumeView({ resume, contact, links }: Props) {
   }
 
   const r = trimToLevel(resume, trimLevel);
+  const { links } = profile;
   const linkParts = [links.github, links.portfolio, links.linkedin].filter(Boolean);
+
+  // Receipts come from the TRIMMED resume so the location keys (and therefore
+  // the footnote numbers) always match the lines actually on the page.
+  const appendix = buildAppendix(attachReceipts(r, profile));
 
   return (
     <div ref={sheetRef} className="resume-sheet mx-auto px-8 py-7 shadow-lg">
@@ -96,7 +129,10 @@ export default function ResumeView({ resume, contact, links }: Props) {
           </div>
           <ul className="ml-5 list-disc">
             {p.bullets.map((b, j) => (
-              <li key={j}>{b.text}</li>
+              <li key={j}>
+                {b.text}
+                <Footnotes markers={appendix.markersByLocation[`projects[${i}].bullets[${j}]`]} />
+              </li>
             ))}
           </ul>
         </div>
@@ -107,7 +143,10 @@ export default function ResumeView({ resume, contact, links }: Props) {
           <SectionHeader>Experience</SectionHeader>
           <ul className="ml-5 list-disc">
             {r.achievements.map((a, i) => (
-              <li key={i}>{a}</li>
+              <li key={i}>
+                {a}
+                <Footnotes markers={appendix.markersByLocation[`achievements[${i}]`]} />
+              </li>
             ))}
           </ul>
         </>
@@ -117,6 +156,20 @@ export default function ResumeView({ resume, contact, links }: Props) {
         <>
           <SectionHeader>Skills</SectionHeader>
           <p>{r.skills.join(", ")}</p>
+        </>
+      )}
+
+      {appendix.entries.length > 0 && (
+        <>
+          <SectionHeader>Evidence</SectionHeader>
+          <ol className="evidence-appendix ml-5 list-decimal text-[8.5pt]">
+            {appendix.entries.map((e) => (
+              <li key={e.index}>
+                {e.label}: <a href={e.url}>{e.url}</a>
+                {verificationStamp(e.url)}
+              </li>
+            ))}
+          </ol>
         </>
       )}
     </div>

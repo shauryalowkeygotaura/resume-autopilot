@@ -13,6 +13,17 @@ function isStringArray(v: unknown): v is string[] {
   return Array.isArray(v) && v.every((x) => typeof x === "string");
 }
 
+// evidence maps are optional (older profiles predate receipts), but when
+// present every value must be a URL-ish string.
+function isStringRecord(v: unknown): v is Record<string, string> {
+  return (
+    !!v &&
+    typeof v === "object" &&
+    !Array.isArray(v) &&
+    Object.values(v).every((x) => typeof x === "string")
+  );
+}
+
 export function validateProfile(data: unknown): ValidationResult {
   const errors: string[] = [];
   const p = data as Partial<MasterProfile> | null;
@@ -54,6 +65,8 @@ export function validateProfile(data: unknown): ValidationResult {
       if (!pr?.metrics || typeof pr.metrics !== "object" || Array.isArray(pr.metrics))
         errors.push(`projects[${i}].metrics: missing object`);
       if (typeof pr?.link !== "string") errors.push(`projects[${i}].link: missing string`);
+      if (pr?.evidence !== undefined && !isStringRecord(pr.evidence))
+        errors.push(`projects[${i}].evidence: must map claim keys to URL strings`);
     });
   }
 
@@ -66,6 +79,9 @@ export function validateProfile(data: unknown): ValidationResult {
   }
 
   if (!isStringArray(p.achievements)) errors.push("achievements: missing string array");
+
+  if (p.evidence !== undefined && !isStringRecord(p.evidence))
+    errors.push("evidence: must map claim keys to URL strings");
 
   if (!p.links || typeof p.links !== "object") {
     errors.push("links: missing object");

@@ -30,6 +30,22 @@ body {
   margin: 0.5in;
 }
 
+/* ---- Evidence appendix (Receipts Mode) --------------------------------- */
+/* Compact, one line per receipt. It renders inside .resume-sheet, so its
+   height counts toward the one-page measurement; never split it across a
+   page boundary if the sheet still overflows on a driver we don't control. */
+
+.evidence-appendix {
+  break-inside: avoid;
+  line-height: 1.25;
+}
+.evidence-appendix li {
+  overflow-wrap: anywhere;
+}
+.evidence-marker {
+  font-size: 7pt;
+}
+
 @media print {
   body * {
     visibility: hidden;

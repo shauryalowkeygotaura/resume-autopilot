@@ -5,7 +5,7 @@ import type { CheckWarning, MasterProfile, TailoredResume } from "./types";
 // by design; false positives are fine (the user dismisses them). The goal is
 // catching an accidental invented "40%" before an interviewer does.
 
-function normalize(s: string): string {
+export function normalize(s: string): string {
   return s.toLowerCase().replace(/[^\w\s%.]/g, " ").replace(/\s+/g, " ").trim();
 }
 

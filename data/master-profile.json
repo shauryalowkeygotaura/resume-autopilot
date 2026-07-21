@@ -5,7 +5,7 @@
     "phone": "",
     "location": ""
   },
-  "summary": "High school student in Delhi who ships production AI systems: two voice receptionist agents live for dental clinics, a portfolio site that rewrites its own copy from analytics, and autonomous content pipelines, all running on free-tier infrastructure.",
+  "summary": "High school student in Delhi who ships production AI systems and upstream open-source code: three pull requests merged into Microsoft's aspire repository including a security fix, two voice receptionist agents live for dental clinics, a portfolio site that rewrites its own copy from analytics, and autonomous content pipelines, all running on free-tier infrastructure.",
   "education": [
     {
       "school": "EDIT IN APP: your school name",
@@ -16,6 +16,24 @@
   ],
   "projects": [
     {
+      "name": "Open Source Contributions",
+      "role": "Contributor (Microsoft aspire, PyTorch)",
+      "stack": ["C#", ".NET", "Python", "Git", "GitHub"],
+      "bullets": [
+        "Authored three pull requests merged into Microsoft's open-source aspire repository (#18064, #18067, #18089), including a security fix that redacts secrets from environment variables sent over the backchannel",
+        "Contributed a documentation pull request (#178373) to PyTorch, following the contributor guidelines, CLA, and review pipeline end to end",
+        "Navigated large unfamiliar production codebases to scope each change, follow repo conventions, and pass automated CI plus maintainer review"
+      ],
+      "metrics": { "merged_prs": 3, "open_prs": 1 },
+      "link": "",
+      "evidence": {
+        "aspire PR 18064 merged": "https://github.com/microsoft/aspire/pull/18064",
+        "aspire PR 18067 merged": "https://github.com/microsoft/aspire/pull/18067",
+        "aspire PR 18089 security fix merged": "https://github.com/microsoft/aspire/pull/18089",
+        "PyTorch documentation PR 178373": "https://github.com/pytorch/pytorch/pull/178373"
+      }
+    },
+    {
       "name": "Dental Receptionist Agents",
       "role": "Builder and operator",
       "stack": ["VAPI", "Twilio", "Groq Llama 3.3", "Deepgram", "ElevenLabs", "FastAPI", "Doppler"],
@@ -25,7 +43,10 @@
         "Wired per-clinic config so a new clinic deploys by filling one config file, with secrets managed in Doppler"
       ],
       "metrics": { "agents_live": 2, "live_since": "May 2026" },
-      "link": ""
+      "link": "",
+      "evidence": {
+        "clinic receptionist live browser demo": "https://clinic-demo-blond.vercel.app"
+      }
     },
     {
       "name": "Self-learning Portfolio",
@@ -37,7 +58,10 @@
         "Runs a 50/50 A/B test on the hero headline through PostHog feature flags"
       ],
       "metrics": { "rollback_threshold": "10%", "ab_split": "50/50", "env_vars": 15 },
-      "link": ""
+      "link": "",
+      "evidence": {
+        "portfolio site live": "https://revengine-studio.vercel.app"
+      }
     },
     {
       "name": "Football Shorts Autopilot",
@@ -94,9 +118,14 @@
     "other": ["Voice AI agents", "Prompt design and prompt caching", "Web scraping", "CI/CD and cron automation", "ATS-safe technical writing"]
   },
   "achievements": [
-    "Two AI voice agents in production for real dental clinics while in high school",
+    "Three pull requests merged into Microsoft's open-source aspire repository, including a security fix, plus a PyTorch documentation PR in review",
+    "Two AI voice receptionist agents live in production for real dental clinics while in high school",
     "Runs a portfolio of autonomous pipelines (content, outreach, video) that operate on daily crons without supervision"
   ],
+  "evidence": {
+    "clinic voice receptionist live demo": "https://clinic-demo-blond.vercel.app",
+    "portfolio live at revengine-studio": "https://revengine-studio.vercel.app"
+  },
   "links": {
     "github": "github.com/shauryalowkeygotaura",
     "portfolio": "revengine-studio.vercel.app",

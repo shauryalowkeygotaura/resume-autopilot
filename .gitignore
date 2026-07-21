@@ -47,3 +47,5 @@ public/status/.push_lock
 
 # local-only Doppler scope-bind (public repo: don't disclose secrets home)
 .doppler.yaml
+
+scripts/e2e-debug.*

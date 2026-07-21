@@ -26,6 +26,11 @@ export interface Project {
   // tripping the fabrication check.
   metrics: Record<string, string | number>;
   link: string;
+  // Receipts: claim-key -> public URL (merged PR, live demo, repo). The key
+  // is a short claim phrase; lib/receipts.ts keyword-matches it against
+  // tailored bullet text to attach a footnote. Only URLs that a stranger can
+  // open and check belong here.
+  evidence?: Record<string, string>;
 }
 
 export interface MasterProfile {
@@ -41,6 +46,10 @@ export interface MasterProfile {
   };
   achievements: string[];
   links: { github: string; portfolio: string; linkedin: string };
+  // Profile-level receipts, matched against achievements (and any bullet
+  // whose project has no evidence of its own). Same claim-key -> URL shape
+  // as Project.evidence.
+  evidence?: Record<string, string>;
 }
 
 // ---- tailor output ----------------------------------------------------
@@ -74,4 +83,28 @@ export interface CheckWarning {
   location: string; // e.g. "projects[1].bullets[2]" or "summary"
   pattern: string; // which rule fired
   snippet: string; // the offending text
+}
+
+// ---- receipts (evidence appendix) ---------------------------------------
+
+export interface Receipt {
+  location: string; // same addressing scheme as CheckWarning
+  url: string; // the public artifact backing the claim
+  label: string; // the claim key from the profile evidence map
+}
+
+// One line of data/verified-claims.json, written by scripts/verify-claims.mjs
+// from the public GitHub REST API. Only PR URLs get an entry; other receipts
+// (live demos, repos) print without a verification stamp.
+export interface VerifiedClaim {
+  url: string;
+  state: string; // "open" | "closed" as reported by GitHub
+  merged: boolean;
+  mergedAt: string | null;
+  checkedAt: string; // ISO timestamp of the API check
+}
+
+export interface VerifiedClaims {
+  checkedAt: string | null; // null until the script has run once
+  claims: Record<string, VerifiedClaim>;
 }

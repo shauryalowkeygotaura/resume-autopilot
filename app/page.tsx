@@ -155,7 +155,7 @@ export default function Home() {
       </div>
 
       {resume && profile && (
-        <ResumeView resume={resume} contact={contact} links={profile.links} />
+        <ResumeView resume={resume} contact={contact} profile={profile} />
       )}
     </div>
   );

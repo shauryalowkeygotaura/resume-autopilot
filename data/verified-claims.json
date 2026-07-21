@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-07-04T03:19:50.143Z",
+  "claims": {
+    "https://github.com/microsoft/aspire/pull/18064": {
+      "url": "https://github.com/microsoft/aspire/pull/18064",
+      "state": "closed",
+      "merged": true,
+      "mergedAt": "2026-06-11T04:31:38Z",
+      "checkedAt": "2026-07-04T03:19:47.192Z"
+    },
+    "https://github.com/microsoft/aspire/pull/18067": {
+      "url": "https://github.com/microsoft/aspire/pull/18067",
+      "state": "closed",
+      "merged": true,
+      "mergedAt": "2026-06-11T14:48:01Z",
+      "checkedAt": "2026-07-04T03:19:48.128Z"
+    },
+    "https://github.com/microsoft/aspire/pull/18089": {
+      "url": "https://github.com/microsoft/aspire/pull/18089",
+      "state": "closed",
+      "merged": true,
+      "mergedAt": "2026-06-18T09:11:00Z",
+      "checkedAt": "2026-07-04T03:19:49.061Z"
+    },
+    "https://github.com/pytorch/pytorch/pull/178373": {
+      "url": "https://github.com/pytorch/pytorch/pull/178373",
+      "state": "open",
+      "merged": false,
+      "mergedAt": null,
+      "checkedAt": "2026-07-04T03:19:50.143Z"
+    }
+  }
+}

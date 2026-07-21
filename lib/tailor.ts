@@ -91,8 +91,15 @@ function parseTailored(raw: string): TailoredResume {
 }
 
 export function buildTailorMessages(profile: MasterProfile, role: string) {
-  // Contact stays local; the LLM neither needs nor receives it.
-  const { contact: _contact, ...profileForLlm } = profile;
+  // Contact stays local; the LLM neither needs nor receives it. Evidence
+  // maps stay out too: receipts attach deterministically after tailoring
+  // (lib/receipts.ts), and a model that sees the URLs starts pasting them
+  // into bullets.
+  const { contact: _contact, evidence: _evidence, ...rest } = profile;
+  const profileForLlm = {
+    ...rest,
+    projects: rest.projects.map(({ evidence: _e, ...p }) => p),
+  };
   return [
     { role: "system", content: RULES },
     { role: "user", content: `MASTER PROFILE:\n${JSON.stringify(profileForLlm, null, 2)}\n\nTARGET ROLE:\n${role}` },
