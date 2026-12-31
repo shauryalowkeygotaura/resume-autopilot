@@ -66,11 +66,11 @@
       "role": "Solo developer",
       "stack": ["Python", "Groq", "edge-tts", "FFmpeg", "yt-dlp", "YouTube Data API", "GitHub Actions"],
       "bullets": [
-        "Built an autonomous YouTube factory that turns a topic into one 16:9 documentary plus 3 vertical shorts per cycle: script, voiceover, Creative Commons imagery, captions, thumbnail, and metadata with no human in the loop",
+        "Built an autonomous YouTube factory that turns a topic into one 16:9 documentary plus up to 4 vertical shorts per cycle: script, voiceover, Creative Commons imagery, captions, thumbnail, and metadata with no human in the loop",
         "Topic picker harvests trending football ideas with yt-dlp and scores them deterministically, committing used topics back to the repo so the daily GitHub Actions cron never repeats one",
         "Debugged a silent failure where every scene rendered a blank gradient; root cause was image search terms that never matched Wikimedia plus a blocked user agent, fixed with a proper-noun fallback chain and backoff retry"
       ],
-      "metrics": { "shorts_per_cycle": 3, "cost": "free tier only" },
+      "metrics": { "shorts_per_cycle": 4, "cost": "free tier only" },
       "link": ""
     },
     {
@@ -91,10 +91,10 @@
       "stack": ["Python", "Groq", "Apollo", "SMTP", "Telegram API", "Discord API"],
       "bullets": [
         "Built an outreach pipeline that pulls leads from Apollo and sends cold email through a cascade of providers with fallback",
-        "Wrote a post, reply, and lead-qualifying social agent with a uniform connector interface for console, Telegram, and Discord, covered by 13 tests",
+        "Wrote a post, reply, and lead-qualifying social agent with a uniform connector interface for console, Telegram, and Discord, covered by 16 tests",
         "Agent runs in draft mode by default so nothing posts without review"
       ],
-      "metrics": { "tests": 13 },
+      "metrics": { "tests": 16 },
       "link": ""
     },
     {
