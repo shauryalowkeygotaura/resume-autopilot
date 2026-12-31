@@ -17,20 +17,18 @@
   "projects": [
     {
       "name": "Open Source Contributions",
-      "role": "Contributor (Microsoft aspire, PyTorch)",
+      "role": "Contributor (Microsoft aspire)",
       "stack": ["C#", ".NET", "Python", "Git", "GitHub"],
       "bullets": [
         "Authored three pull requests merged into Microsoft's open-source aspire repository (#18064, #18067, #18089), including a security fix that redacts secrets from environment variables sent over the backchannel",
-        "Contributed a documentation pull request (#178373) to PyTorch, following the contributor guidelines, CLA, and review pipeline end to end",
         "Navigated large unfamiliar production codebases to scope each change, follow repo conventions, and pass automated CI plus maintainer review"
       ],
-      "metrics": { "merged_prs": 3, "open_prs": 1 },
+      "metrics": { "merged_prs": 3 },
       "link": "",
       "evidence": {
         "aspire PR 18064 merged": "https://github.com/microsoft/aspire/pull/18064",
         "aspire PR 18067 merged": "https://github.com/microsoft/aspire/pull/18067",
-        "aspire PR 18089 security fix merged": "https://github.com/microsoft/aspire/pull/18089",
-        "PyTorch documentation PR 178373": "https://github.com/pytorch/pytorch/pull/178373"
+        "aspire PR 18089 security fix merged": "https://github.com/microsoft/aspire/pull/18089"
       }
     },
     {
@@ -118,7 +116,7 @@
     "other": ["Voice AI agents", "Prompt design and prompt caching", "Web scraping", "CI/CD and cron automation", "ATS-safe technical writing"]
   },
   "achievements": [
-    "Three pull requests merged into Microsoft's open-source aspire repository, including a security fix, plus a PyTorch documentation PR in review",
+    "Three pull requests merged into Microsoft's open-source aspire repository, including a security fix",
     "Two AI voice receptionist agents live in production for real dental clinics while in high school",
     "Runs a portfolio of autonomous pipelines (content, outreach, video) that operate on daily crons without supervision"
   ],
