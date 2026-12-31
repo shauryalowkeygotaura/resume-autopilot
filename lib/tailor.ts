@@ -11,6 +11,8 @@ const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 // Tried in order. Groq retires models (404) and caps each one separately (429),
 // so either error moves on to the next model.
 const MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"];
+// Per attempt, all models together. A full resume normally takes seconds.
+const TIMEOUT_MS = 60_000;
 
 // ---- static rules block (cache prefix, never interpolated) -------------
 
@@ -45,6 +47,8 @@ HUMAN TONE (hard rules, the output must read like a person wrote it):
 // ---- call helpers -------------------------------------------------------
 
 async function groqChat(apiKey: string, messages: { role: string; content: string }[]): Promise<string> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   const send = (model: string) =>
     fetch(GROQ_URL, {
       method: "POST",
@@ -58,20 +62,28 @@ async function groqChat(apiKey: string, messages: { role: string; content: strin
         temperature: 0.4,
         response_format: { type: "json_object" },
       }),
+      signal: controller.signal,
     });
-  let res = await send(MODELS[0]);
-  for (const model of MODELS.slice(1)) {
-    if (res.status !== 404 && res.status !== 429) break;
-    res = await send(model);
+  try {
+    let res = await send(MODELS[0]);
+    for (const model of MODELS.slice(1)) {
+      if (res.status !== 404 && res.status !== 429) break;
+      res = await send(model);
+    }
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      throw new Error(`Groq ${res.status}: ${body.slice(0, 300)}`);
+    }
+    const data = await res.json();
+    const content = data?.choices?.[0]?.message?.content;
+    if (typeof content !== "string") throw new Error("Groq returned no content");
+    return content;
+  } catch (e) {
+    if (controller.signal.aborted) throw new Error("Groq took too long to answer. Try again in a minute.");
+    throw e;
+  } finally {
+    clearTimeout(timer);
   }
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`Groq ${res.status}: ${body.slice(0, 300)}`);
-  }
-  const data = await res.json();
-  const content = data?.choices?.[0]?.message?.content;
-  if (typeof content !== "string") throw new Error("Groq returned no content");
-  return content;
 }
 
 function parseTailored(raw: string): TailoredResume {
