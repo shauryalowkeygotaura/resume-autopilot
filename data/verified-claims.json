@@ -21,13 +21,6 @@
       "merged": true,
       "mergedAt": "2026-06-18T09:11:00Z",
       "checkedAt": "2026-07-04T03:19:49.061Z"
-    },
-    "https://github.com/pytorch/pytorch/pull/178373": {
-      "url": "https://github.com/pytorch/pytorch/pull/178373",
-      "state": "open",
-      "merged": false,
-      "mergedAt": null,
-      "checkedAt": "2026-07-04T03:19:50.143Z"
     }
   }
 }

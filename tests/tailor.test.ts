@@ -59,3 +59,23 @@ describe("model fallback", () => {
     expect(tried).toHaveLength(2);
   });
 });
+
+describe("stalled Groq", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
+
+  it("gives up with a readable error instead of spinning forever", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", (_url: string, init: RequestInit) =>
+      new Promise((_, reject) => init.signal?.addEventListener("abort", () => reject(init.signal?.reason))));
+    let outcome = "still waiting";
+    tailor("test-key", profileFixture, "x").then(
+      () => (outcome = "resolved"),
+      (e: Error) => (outcome = e.message),
+    );
+    await vi.advanceTimersByTimeAsync(5 * 60_000);
+    expect(outcome).toMatch(/took too long/i);
+  });
+});
