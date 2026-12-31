@@ -8,7 +8,9 @@ import { BANNED_WORDS } from "./humanizeCheck";
 // calls) last, so the cache prefix matches across calls.
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = "llama-3.3-70b-versatile";
+// Tried in order. Groq retires models (404) and caps each one separately (429),
+// so either error moves on to the next model.
+const MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"];
 
 // ---- static rules block (cache prefix, never interpolated) -------------
 
@@ -43,19 +45,25 @@ HUMAN TONE (hard rules, the output must read like a person wrote it):
 // ---- call helpers -------------------------------------------------------
 
 async function groqChat(apiKey: string, messages: { role: string; content: string }[]): Promise<string> {
-  const res = await fetch(GROQ_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: MODEL,
-      messages,
-      temperature: 0.4,
-      response_format: { type: "json_object" },
-    }),
-  });
+  const send = (model: string) =>
+    fetch(GROQ_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.4,
+        response_format: { type: "json_object" },
+      }),
+    });
+  let res = await send(MODELS[0]);
+  for (const model of MODELS.slice(1)) {
+    if (res.status !== 404 && res.status !== 429) break;
+    res = await send(model);
+  }
   if (!res.ok) {
     const body = await res.text().catch(() => "");
     throw new Error(`Groq ${res.status}: ${body.slice(0, 300)}`);

@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { buildReviseMessages, buildTailorMessages } from "../lib/tailor";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { buildReviseMessages, buildTailorMessages, tailor } from "../lib/tailor";
 import { BANNED_WORDS } from "../lib/humanizeCheck";
 import { cleanTailoredFixture, profileFixture } from "./fixtures";
 
@@ -39,5 +39,23 @@ describe("tailor prompt construction", () => {
     expect(messages[0].content).toContain("HUMAN TONE");
     expect(messages[1].content).toContain('banned word "passionate"');
     expect(messages[1].content).toContain("Rewrite ONLY the flagged lines");
+  });
+});
+
+describe("model fallback", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each([404, 429])("moves to the next model on %i", async (status) => {
+    const tried: string[] = [];
+    vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+      tried.push(JSON.parse(init.body as string).model);
+      return tried.length === 1
+        ? new Response("{}", { status })
+        : Response.json({ choices: [{ message: { content: JSON.stringify(cleanTailoredFixture()) } }] });
+    });
+    const resume = await tailor("test-key", profileFixture, "x");
+    expect(resume.summary).toBe(cleanTailoredFixture().summary);
+    expect(new Set(tried).size).toBe(2);
+    expect(tried).toHaveLength(2);
   });
 });
